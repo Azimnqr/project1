@@ -1,0 +1,281 @@
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background: #fff;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  z-index: 1000;
+}
+
+.info-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 100%;
+  padding: 10px 0;
+}
+
+.hlogo {
+  width: 130px;
+  height: 50px;
+  object-fit: contain;
+}
+
+.navigation {
+  display: flex;
+  align-items: center;
+  gap: 70px;
+  font-size: 18px;
+  font-weight: 600;
+  transition: left 0.3s ease;
+}
+
+.navigation li {
+  list-style: none;
+}
+.navigation li a {
+  color: #000;
+  text-decoration: none;
+  transition: color 0.3s;
+}
+.navigation li a:hover {
+  color: #007bff;
+}
+
+.icons {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+}
+
+.icons img {
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+.icons img:hover {
+  transform: scale(1.1);
+}
+
+.onclick {
+  border: 1px solid #000;
+  color: #000;
+  border-radius: 100px;
+  padding: 8px 15px;
+  cursor: pointer;
+  font-size: 16px;
+  transition: all 0.3s ease;
+  background: none;
+}
+
+.onclick:hover {
+  background: #000;
+  color: #fff;
+}
+
+.mobile-menu-toggle {
+  display: none;
+  flex-direction: column;
+  cursor: pointer;
+}
+.mobile-menu-toggle span {
+  width: 25px;
+  height: 3px;
+  background: #000;
+  margin: 3px 0;
+  transition: all 0.3s ease;
+}
+
+.h-modal {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 2000;
+}
+
+.h-modal-content {
+  background: #fff;
+  padding: 30px;
+  border-radius: 30px;
+  text-align: center;
+  width: 300px;
+  position: relative;
+}
+
+.success-text1 {
+  font-size: 30px;
+  font-weight: 400;
+  font-family: "Roboto", sans-serif;
+}
+.success-text{
+  font-size: 22px;
+  margin-top: 10px;
+}
+
+.h-modal-content p {
+  font-size: 16px;
+  font-weight: 300;
+}
+
+.h-modal-content input {
+  width: 100%;
+  padding: 10px 0;
+  border: none;
+  border-bottom: 1px solid #000;
+  margin: 10px 0;
+  font-size: 16px;
+}
+
+.h-modal-content button {
+  margin-top: 10px;
+}
+
+.hclose-button {
+  position: absolute;
+  top: 0;
+  right: 20px;
+  background: none;
+  border: none;
+  font-size: 24px;
+  cursor: pointer;
+  color: #000;
+}
+
+.hclose-button:hover {
+  color: red;
+}
+
+.success-modal p {
+  font-size: 18px;
+  color: green;
+}
+
+.hsubmit {
+  width: 100%;
+  height: 40px;
+  background: #ec1c24;
+  border-radius: 30px;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin: 10px auto 0;
+  padding: 5px;
+}
+
+.popup {
+  position: absolute;
+  top: 40px;
+  right: -30px;
+  background: #fff;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 8px 12px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+  z-index: 1500;
+  min-width: 160px;
+}
+
+.popup p {
+  margin: 0;
+  font-size: 14px;
+  color: #333;
+}
+
+@media (min-width: 1201px) {
+  .navigation li {
+    display: block;
+  }
+  .mobile-menu-toggle {
+    display: none;
+  }
+}
+
+@media (max-width: 1200px) and (min-width: 769px) {
+  .navigation {
+    position: fixed;
+    top: 68px;
+    left: -100%;
+    width: 100%;
+    height: calc(100vh - 75px);
+    flex-direction: column;
+    align-items: center;
+    gap: 30px;
+    padding-top: 50px;
+    background: #fff;
+    box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
+  }
+
+  .navigation.active {
+    left: 0;
+  }
+  .navigation li {
+    width: 100%;
+    text-align: center;
+    padding: 15px 0;
+    border-bottom: 1px solid #eee;
+  }
+  .navigation li:last-child {
+    border-bottom: none;
+  }
+  .mobile-menu-toggle {
+    display: flex;
+  }
+  .icons button {
+    display: none;
+  }
+  .onclick {
+    display: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .onclick {
+    display: none;
+  }
+  .mobile-menu-toggle {
+    display: flex;
+  }
+
+  .navigation {
+    position: fixed;
+    top: 68px;
+    left: -100%;
+    width: 100%;
+    height: calc(100vh - 75px);
+    flex-direction: column;
+    align-items: center;
+    gap: 30px;
+    padding-top: 50px;
+    background: #fff;
+    box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
+  }
+
+  .navigation.active {
+    left: 0;
+  }
+  .navigation li {
+    width: 100%;
+    text-align: center;
+    padding: 15px 0;
+    border-bottom: 1px solid #eee;
+  }
+  .navigation li:last-child {
+    border-bottom: none;
+  }
+
+  .info-header button {
+    display: none;
+  }
+}
